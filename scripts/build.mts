@@ -13,7 +13,10 @@ import { red, yellow, green, cyan } from "./utils.mts";
 const Ajv2020 = Ajv2020Import.default;
 const addFormats = addFormatsImport.default;
 
-const DIST = "dist";
+// Both roots are overridable so a synthetic map can be built in isolation
+// without touching the real sources or clobbering the real build output.
+const MAPS_ROOT = process.env.MAPS_ROOT || "maps";
+const DIST = process.env.DIST_DIR || "dist";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -116,7 +119,7 @@ const mapsByName = new Map<string, MapEntry>();
 
 // Each Map lives one level deep under maps/ (e.g. maps/forms/).
 // Schema files are versioned: <name>.v<major>.schema.json.
-for await (const schemaFile of glob("maps/*/*.v*.schema.json")) {
+for await (const schemaFile of glob(`${MAPS_ROOT}/*/*.v*.schema.json`)) {
   const dir = dirname(schemaFile);
   const name = basename(dir);
   const dataFile = join(dir, `${name}.jsonc`);

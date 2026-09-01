@@ -2,6 +2,7 @@
 build
 dist
 node_modules
+.stress
 
 # Bitwarden template/config files
 .github/

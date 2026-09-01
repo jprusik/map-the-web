@@ -25,3 +25,6 @@ npm-debug.log
 
 # Build output
 dist/
+
+# Stress-test scratch output
+.stress/

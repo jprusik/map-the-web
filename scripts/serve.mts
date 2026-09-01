@@ -8,7 +8,7 @@ import { stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { cyan, green, red, yellow } from "./utils.mts";
 
-const DIST_DIRECTORY = resolve(process.cwd(), "dist");
+const DIST_DIRECTORY = resolve(process.cwd(), ".stress/dist");
 const DEFAULT_PORT = 8000;
 const port = Number.parseInt(process.env.PORT ?? "", 10) || DEFAULT_PORT;
 const host = process.env.HOST ?? "127.0.0.1";
